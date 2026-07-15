@@ -1,0 +1,6 @@
+{
+  "name": "Sistem Pengurusan PIBG SMUM Darul Makmur Ganchong",
+  "description": "Sistem pengurusan PIBG sekolah yang moden, responsif dan mesra pengguna bagi SMUM Darul Makmur Ganchong untuk memudahkan kutipan yuran, laporan kewangan, dan komunikasi antara sekolah dan ibu bapa.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

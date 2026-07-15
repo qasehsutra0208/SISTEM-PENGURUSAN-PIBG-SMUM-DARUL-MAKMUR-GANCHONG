@@ -1,0 +1,91 @@
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+
+@media print {
+  /* 1. Reset all layout, size, and overflow constraints on all parent containers */
+  html, body, #root, .fixed, .absolute, [class*="max-h-"], [class*="overflow-"] {
+    position: static !important;
+    overflow: visible !important;
+    max-height: none !important;
+    height: auto !important;
+    width: auto !important;
+    background: #ffffff !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  /* 2. Hide everything under body by default */
+  body * {
+    visibility: hidden !important;
+  }
+
+  /* 3. Unhide ONLY the specific printable area and all of its descendants */
+  #pelajar-printable-area,
+  #pelajar-printable-area *,
+  #guru-printable-area,
+  #guru-printable-area *,
+  #ibubapa-printable-area,
+  #ibubapa-printable-area *,
+  #yuran-printable-area,
+  #yuran-printable-area *,
+  #pembayaran-printable-area,
+  #pembayaran-printable-area *,
+  #kewangan-printable-area,
+  #kewangan-printable-area *,
+  #pibg-receipt-print-area,
+  #pibg-receipt-print-area * {
+    visibility: visible !important;
+  }
+
+  /* 4. Position the active printable area cleanly to fit the printed sheet */
+  #pelajar-printable-area,
+  #guru-printable-area,
+  #ibubapa-printable-area,
+  #yuran-printable-area,
+  #pembayaran-printable-area,
+  #kewangan-printable-area,
+  #pibg-receipt-print-area {
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 10mm !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    box-shadow: none !important;
+    border: none !important;
+    display: block !important;
+  }
+
+  /* 5. Force background colors, lines, and graphics to print correctly */
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    color-adjust: exact !important;
+  }
+
+  /* 6. Define standard portrait paper size and print margins */
+  @page {
+    size: A4 portrait;
+    margin: 10mm !important;
+  }
+
+  /* 7. Avoid awkward element breaks across pages */
+  tr, pre, blockquote, p {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  thead {
+    display: table-header-group !important;
+  }
+
+  tbody {
+    display: table-row-group !important;
+  }
+}

@@ -1,0 +1,391 @@
+{
+  "students": [
+    {
+      "id": "std_1",
+      "nama": "AHMAD SYAMIL BIN ROZALI",
+      "noKP": "110512-06-0521",
+      "tingkatan": "5",
+      "kelas": "Al-Khawarizmi",
+      "namaPenjaga": "ROZALI BIN HASSAN",
+      "noTelPenjaga": "013-9458211",
+      "alamat": "No 24, Jalan Ganchong Jaya, Pekan, Pahang"
+    },
+    {
+      "id": "std_2",
+      "nama": "NURUL IZZAH BINTI HAMDAN",
+      "noKP": "120804-06-1188",
+      "tingkatan": "4",
+      "kelas": "Ibnu Sina",
+      "namaPenjaga": "HAMDAN BIN ISMAIL",
+      "noTelPenjaga": "019-9876543",
+      "alamat": "Lot 152, Kampung Kuala Ganchong, Pekan, Pahang"
+    },
+    {
+      "id": "std_3",
+      "nama": "MUHAMMAD FARHAN BIN ZULKIFLI",
+      "noKP": "130214-06-0399",
+      "tingkatan": "3",
+      "kelas": "Al-Biruni",
+      "namaPenjaga": "ZULKIFLI BIN SIDEK",
+      "noTelPenjaga": "012-9012345",
+      "alamat": "No 18, Taman Darul Makmur, Ganchong, Pahang"
+    },
+    {
+      "id": "std_4",
+      "nama": "SARAH BINTI MUSTAFFA",
+      "noKP": "110915-06-0244",
+      "tingkatan": "5",
+      "kelas": "Al-Khawarizmi",
+      "namaPenjaga": "MUSTAFFA BIN IBRAHIM",
+      "noTelPenjaga": "017-9123456",
+      "alamat": "No 5, Kampung Tebing Tinggi, Pekan, Pahang"
+    },
+    {
+      "id": "std_5",
+      "nama": "MUHAMMAD DANIEL BIN ROSLAN",
+      "noKP": "140411-06-0177",
+      "tingkatan": "2",
+      "kelas": "Ibnu Khaldun",
+      "namaPenjaga": "ROSLAN BIN AHMAD",
+      "noTelPenjaga": "011-2345678",
+      "alamat": "No 42, Taman Ganchong Damai, Pekan, Pahang"
+    }
+  ],
+  "teachers": [
+    {
+      "id": "tch_1",
+      "nama": "CIKGU AHMAD FAIZ BIN KAMAL",
+      "noKP": "850320-06-5321",
+      "noTel": "019-3456789",
+      "kelasMengajar": "5 Al-Khawarizmi"
+    },
+    {
+      "id": "tch_2",
+      "nama": "CIKGU NORHAFIZAH BINTI YUSOF",
+      "noKP": "880715-06-6142",
+      "noTel": "013-1234567",
+      "kelasMengajar": "4 Ibnu Sina"
+    },
+    {
+      "id": "tch_3",
+      "nama": "CIKGU MOHD ZAIN BIN RAMLI",
+      "noKP": "820104-06-5913",
+      "noTel": "012-7654321",
+      "kelasMengajar": "3 Al-Biruni"
+    }
+  ],
+  "parents": [
+    {
+      "id": "prt_1",
+      "nama": "ROZALI BIN HASSAN",
+      "noKP": "750412-06-5123",
+      "noTel": "013-9458211",
+      "alamat": "No 24, Jalan Ganchong Jaya, Pekan, Pahang"
+    },
+    {
+      "id": "prt_2",
+      "nama": "HAMDAN BIN ISMAIL",
+      "noKP": "780803-06-5241",
+      "noTel": "019-9876543",
+      "alamat": "Lot 152, Kampung Kuala Ganchong, Pekan, Pahang"
+    },
+    {
+      "id": "prt_3",
+      "nama": "ZULKIFLI BIN SIDEK",
+      "noKP": "720514-06-5089",
+      "noTel": "012-9012345",
+      "alamat": "No 18, Taman Darul Makmur, Ganchong, Pahang"
+    },
+    {
+      "id": "prt_4",
+      "nama": "MUSTAFFA BIN IBRAHIM",
+      "noKP": "701124-06-5583",
+      "noTel": "017-9123456",
+      "alamat": "No 5, Kampung Tebing Tinggi, Pekan, Pahang"
+    },
+    {
+      "id": "prt_5",
+      "nama": "ROSLAN BIN AHMAD",
+      "noKP": "740212-06-5381",
+      "noTel": "011-2345678",
+      "alamat": "No 42, Taman Ganchong Damai, Pekan, Pahang"
+    }
+  ],
+  "fees": [
+    {
+      "id": "fee_1",
+      "nama": "Yuran PIBG Sesi 2026",
+      "kategori": "Yuran PIBG",
+      "jumlah": 50,
+      "sasaran": "Semua"
+    },
+    {
+      "id": "fee_2",
+      "nama": "Yuran Asrama Semester 1",
+      "kategori": "Yuran Asrama",
+      "jumlah": 120,
+      "sasaran": "Asrama sahaja"
+    },
+    {
+      "id": "fee_3",
+      "nama": "Sumbangan Ihsan Surau Sekolah",
+      "kategori": "Sumbangan",
+      "jumlah": 30,
+      "sasaran": "Semua"
+    },
+    {
+      "id": "fee_4",
+      "nama": "Bayaran Aktiviti Sukan & Kokurikulum",
+      "kategori": "Bayaran Aktiviti",
+      "jumlah": 25,
+      "sasaran": "Semua"
+    },
+    {
+      "id": "fee_5",
+      "nama": "Bayaran Tambahan Majalah Sekolah",
+      "kategori": "Bayaran Tambahan",
+      "jumlah": 20,
+      "sasaran": "Semua"
+    }
+  ],
+  "payments": [
+    {
+      "id": "pay_1",
+      "studentId": "std_1",
+      "studentNama": "AHMAD SYAMIL BIN ROZALI",
+      "studentKelas": "Al-Khawarizmi",
+      "studentTingkatan": "5",
+      "feeId": "fee_1",
+      "feeNama": "Yuran PIBG Sesi 2026",
+      "feeKategori": "Yuran PIBG",
+      "jumlah": 50,
+      "tarikh": "2026-05-12",
+      "kaedah": "FPX Online",
+      "status": "Sudah Bayar",
+      "resitNo": "R-20260512-001",
+      "dikemaskiniOleh": "Sistem"
+    },
+    {
+      "id": "pay_2",
+      "studentId": "std_1",
+      "studentNama": "AHMAD SYAMIL BIN ROZALI",
+      "studentKelas": "Al-Khawarizmi",
+      "studentTingkatan": "5",
+      "feeId": "fee_3",
+      "feeNama": "Sumbangan Ihsan Surau Sekolah",
+      "feeKategori": "Sumbangan",
+      "jumlah": 30,
+      "tarikh": "2026-05-12",
+      "kaedah": "FPX Online",
+      "status": "Sudah Bayar",
+      "resitNo": "R-20260512-002",
+      "dikemaskiniOleh": "Sistem"
+    },
+    {
+      "id": "pay_3",
+      "studentId": "std_1",
+      "studentNama": "AHMAD SYAMIL BIN ROZALI",
+      "studentKelas": "Al-Khawarizmi",
+      "studentTingkatan": "5",
+      "feeId": "fee_4",
+      "feeNama": "Bayaran Aktiviti Sukan & Kokurikulum",
+      "feeKategori": "Bayaran Aktiviti",
+      "jumlah": 25,
+      "tarikh": "",
+      "kaedah": "Tunai",
+      "status": "Belum Bayar",
+      "resitNo": "",
+      "dikemaskiniOleh": ""
+    },
+    {
+      "id": "pay_4",
+      "studentId": "std_1",
+      "studentNama": "AHMAD SYAMIL BIN ROZALI",
+      "studentKelas": "Al-Khawarizmi",
+      "studentTingkatan": "5",
+      "feeId": "fee_5",
+      "feeNama": "Bayaran Tambahan Majalah Sekolah",
+      "feeKategori": "Bayaran Tambahan",
+      "jumlah": 20,
+      "tarikh": "",
+      "kaedah": "Tunai",
+      "status": "Belum Bayar",
+      "resitNo": "",
+      "dikemaskiniOleh": ""
+    },
+    {
+      "id": "pay_5",
+      "studentId": "std_2",
+      "studentNama": "NURUL IZZAH BINTI HAMDAN",
+      "studentKelas": "Ibnu Sina",
+      "studentTingkatan": "4",
+      "feeId": "fee_1",
+      "feeNama": "Yuran PIBG Sesi 2026",
+      "feeKategori": "Yuran PIBG",
+      "jumlah": 50,
+      "tarikh": "2026-07-05",
+      "kaedah": "Tunai",
+      "status": "Sudah Bayar",
+      "resitNo": "R-20260705-001",
+      "dikemaskiniOleh": "Cikgu Norhafizah binti Yusof"
+    },
+    {
+      "id": "pay_6",
+      "studentId": "std_2",
+      "studentNama": "NURUL IZZAH BINTI HAMDAN",
+      "studentKelas": "Ibnu Sina",
+      "studentTingkatan": "4",
+      "feeId": "fee_3",
+      "feeNama": "Sumbangan Ihsan Surau Sekolah",
+      "feeKategori": "Sumbangan",
+      "jumlah": 30,
+      "tarikh": "",
+      "kaedah": "Tunai",
+      "status": "Belum Bayar",
+      "resitNo": "",
+      "dikemaskiniOleh": ""
+    },
+    {
+      "id": "pay_7",
+      "studentId": "std_2",
+      "studentNama": "NURUL IZZAH BINTI HAMDAN",
+      "studentKelas": "Ibnu Sina",
+      "studentTingkatan": "4",
+      "feeId": "fee_4",
+      "feeNama": "Bayaran Aktiviti Sukan & Kokurikulum",
+      "feeKategori": "Bayaran Aktiviti",
+      "jumlah": 25,
+      "tarikh": "",
+      "kaedah": "Tunai",
+      "status": "Belum Bayar",
+      "resitNo": "",
+      "dikemaskiniOleh": ""
+    },
+    {
+      "id": "pay_8",
+      "studentId": "std_3",
+      "studentNama": "MUHAMMAD FARHAN BIN ZULKIFLI",
+      "studentKelas": "Al-Biruni",
+      "studentTingkatan": "3",
+      "feeId": "fee_1",
+      "feeNama": "Yuran PIBG Sesi 2026",
+      "feeKategori": "Yuran PIBG",
+      "jumlah": 50,
+      "tarikh": "",
+      "kaedah": "Tunai",
+      "status": "Belum Bayar",
+      "resitNo": "",
+      "dikemaskiniOleh": ""
+    },
+    {
+      "id": "pay_9",
+      "studentId": "std_3",
+      "studentNama": "MUHAMMAD FARHAN BIN ZULKIFLI",
+      "studentKelas": "Al-Biruni",
+      "studentTingkatan": "3",
+      "feeId": "fee_3",
+      "feeNama": "Sumbangan Ihsan Surau Sekolah",
+      "feeKategori": "Sumbangan",
+      "jumlah": 30,
+      "tarikh": "",
+      "kaedah": "Tunai",
+      "status": "Belum Bayar",
+      "resitNo": "",
+      "dikemaskiniOleh": ""
+    },
+    {
+      "id": "pay_10",
+      "studentId": "std_4",
+      "studentNama": "SARAH BINTI MUSTAFFA",
+      "studentKelas": "Al-Khawarizmi",
+      "studentTingkatan": "5",
+      "feeId": "fee_1",
+      "feeNama": "Yuran PIBG Sesi 2026",
+      "feeKategori": "Yuran PIBG",
+      "jumlah": 50,
+      "tarikh": "2026-06-15",
+      "kaedah": "Kad Kredit/Debit",
+      "status": "Sudah Bayar",
+      "resitNo": "R-20260615-001",
+      "dikemaskiniOleh": "Admin"
+    },
+    {
+      "id": "pay_11",
+      "studentId": "std_4",
+      "studentNama": "SARAH BINTI MUSTAFFA",
+      "studentKelas": "Al-Khawarizmi",
+      "studentTingkatan": "5",
+      "feeId": "fee_3",
+      "feeNama": "Sumbangan Ihsan Surau Sekolah",
+      "feeKategori": "Sumbangan",
+      "jumlah": 30,
+      "tarikh": "",
+      "kaedah": "Tunai",
+      "status": "Belum Bayar",
+      "resitNo": "",
+      "dikemaskiniOleh": ""
+    },
+    {
+      "id": "pay_12",
+      "studentId": "std_5",
+      "studentNama": "MUHAMMAD DANIEL BIN ROSLAN",
+      "studentKelas": "Ibnu Khaldun",
+      "studentTingkatan": "2",
+      "feeId": "fee_1",
+      "feeNama": "Yuran PIBG Sesi 2026",
+      "feeKategori": "Yuran PIBG",
+      "jumlah": 50,
+      "tarikh": "2026-07-05",
+      "kaedah": "Manual Upload",
+      "status": "Menunggu Pengesahan",
+      "resitNo": "",
+      "dikemaskiniOleh": "Sistem",
+      "buktiBayaran": "https://images.unsplash.com/photo-1554415707-6e8cfc93fe23?auto=format&fit=crop&q=80&w=300"
+    },
+    {
+      "id": "pay_13",
+      "studentId": "std_5",
+      "studentNama": "MUHAMMAD DANIEL BIN ROSLAN",
+      "studentKelas": "Ibnu Khaldun",
+      "studentTingkatan": "2",
+      "feeId": "fee_2",
+      "feeNama": "Yuran Asrama Semester 1",
+      "feeKategori": "Yuran Asrama",
+      "jumlah": 120,
+      "tarikh": "",
+      "kaedah": "Tunai",
+      "status": "Belum Bayar",
+      "resitNo": "",
+      "dikemaskiniOleh": ""
+    }
+  ],
+  "notifications": [
+    {
+      "id": "not_1",
+      "tarikh": "2026-06-20 10:00 AM",
+      "jenis": "WhatsApp",
+      "penerima": "Semua Ibu Bapa",
+      "mesej": "Assalamualaikum & Selamat Sejahtera. Makluman pembayaran Yuran PIBG Sesi 2026 bagi SMUM Darul Makmur Ganchong sebanyak RM50.00 kini boleh dijelaskan melalui portal pibg. Sila layari portal untuk pembayaran dalam talian. Terima kasih.",
+      "status": "Dihantar"
+    },
+    {
+      "id": "not_2",
+      "tarikh": "2026-07-02 02:30 PM",
+      "jenis": "SMS",
+      "penerima": "Ibu Bapa Belum Bayar",
+      "mesej": "Peringatan PIBG SMUMDMG: Mohon bapa/ibu jelaskan baki yuran persekolahan anak anda secepat mungkin. Abaikan SMS ini jika telah membuat bayaran. Terima kasih.",
+      "status": "Dihantar"
+    }
+  ],
+  "settings": {
+    "logoSekolah": "/src/assets/images/school_logo.jpg",
+    "namaSekolah": "Sekolah Menengah Ugama (MUIP) Darul Makmur Ganchong",
+    "namaPIBG": "Persatuan Ibu Bapa dan Guru (PIBG) SMUM Darul Makmur Ganchong",
+    "alamat": "Kampung Ganchong, 26600 Pekan, Pahang Darul Makmur",
+    "noTelefon": "011-58802490",
+    "footerText": "© 2026 PIBG SMUM Darul Makmur Ganchong. Hak Cipta Terpelihara."
+  },
+  "transactions": [],
+  "invoices": [],
+  "vouchers": []
+}

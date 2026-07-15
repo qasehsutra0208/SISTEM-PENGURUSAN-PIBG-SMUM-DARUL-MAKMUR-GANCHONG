@@ -1,0 +1,169 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global Safety Net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Helper functions
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isEmailVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    // Admin helper
+    function isAdmin() {
+      return isEmailVerified() && (
+        request.auth.token.email == 'qasehsutra0208@gmail.com' ||
+        exists(/databases/$(database)/documents/teachers/$(request.auth.uid))
+      );
+    }
+
+    // Entity validations
+    function isValidStudent(data) {
+      return data.keys().hasAll(['id', 'nama', 'noKP', 'tingkatan', 'kelas', 'namaPenjaga', 'noTelPenjaga', 'alamat'])
+        && data.id is string && data.id.size() <= 64
+        && data.nama is string && data.nama.size() <= 100
+        && data.noKP is string && data.noKP.matches('^[0-9]{6}-[0-9]{2}-[0-9]{4}$')
+        && data.tingkatan is string && (data.tingkatan == '1' || data.tingkatan == '2' || data.tingkatan == '3' || data.tingkatan == '4' || data.tingkatan == '5')
+        && data.kelas is string && data.kelas.size() <= 50
+        && data.namaPenjaga is string && data.namaPenjaga.size() <= 100
+        && data.noTelPenjaga is string && data.noTelPenjaga.size() <= 20
+        && data.alamat is string && data.alamat.size() <= 300;
+    }
+
+    function isValidTeacher(data) {
+      return data.keys().hasAll(['id', 'nama', 'noKP', 'noTel', 'kelasMengajar'])
+        && data.id is string && data.id.size() <= 64
+        && data.nama is string && data.nama.size() <= 100
+        && data.noKP is string && data.noKP.matches('^[0-9]{6}-[0-9]{2}-[0-9]{4}$')
+        && data.noTel is string && data.noTel.size() <= 20
+        && data.kelasMengajar is string && data.kelasMengajar.size() <= 50;
+    }
+
+    function isValidParent(data) {
+      return data.keys().hasAll(['id', 'nama', 'noKP', 'noTel', 'alamat'])
+        && data.id is string && data.id.size() <= 64
+        && data.nama is string && data.nama.size() <= 100
+        && data.noKP is string && data.noKP.matches('^[0-9]{6}-[0-9]{2}-[0-9]{4}$')
+        && data.noTel is string && data.noTel.size() <= 20
+        && data.alamat is string && data.alamat.size() <= 300;
+    }
+
+    function isValidFee(data) {
+      return data.keys().hasAll(['id', 'nama', 'kategori', 'jumlah', 'sasaran'])
+        && data.id is string && data.id.size() <= 64
+        && data.nama is string && data.nama.size() <= 100
+        && data.kategori is string && data.kategori.size() <= 50
+        && data.jumlah is number && data.jumlah >= 0
+        && data.sasaran is string && (data.sasaran == 'Semua' || data.sasaran == 'Tingkatan Spesifik' || data.sasaran == 'Asrama sahaja');
+    }
+
+    function isValidPayment(data) {
+      return data.keys().hasAll(['id', 'studentId', 'studentNama', 'feeId', 'feeNama', 'jumlah', 'tarikh', 'kaedah', 'status', 'resitNo', 'dikemaskiniOleh'])
+        && data.id is string && data.id.size() <= 64
+        && data.studentId is string && data.studentId.size() <= 64
+        && data.studentNama is string && data.studentNama.size() <= 100
+        && data.feeId is string && data.feeId.size() <= 64
+        && data.feeNama is string && data.feeNama.size() <= 100
+        && data.jumlah is number && data.jumlah >= 0
+        && data.tarikh is string && data.tarikh.size() <= 15
+        && data.kaedah is string && (data.kaedah == 'Tunai' || data.kaedah == 'FPX Online' || data.kaedah == 'Kad Kredit/Debit' || data.kaedah == 'Manual Upload')
+        && data.status is string && (data.status == 'Sudah Bayar' || data.status == 'Belum Bayar' || data.status == 'Menunggu Pengesahan')
+        && data.resitNo is string && data.resitNo.size() <= 50
+        && data.dikemaskiniOleh is string && data.dikemaskiniOleh.size() <= 100;
+    }
+
+    function isValidTransaction(data) {
+      return data.keys().hasAll(['id', 'tarikh', 'jenis', 'jumlah', 'kategori', 'penerangan', 'oleh'])
+        && data.id is string && data.id.size() <= 64
+        && data.tarikh is string && data.tarikh.size() <= 15
+        && data.jenis is string && (data.jenis == 'Masuk' || data.jenis == 'Keluar')
+        && data.jumlah is number && data.jumlah >= 0
+        && data.kategori is string && data.kategori.size() <= 100
+        && data.penerangan is string && data.penerangan.size() <= 500
+        && data.oleh is string && data.oleh.size() <= 100;
+    }
+
+    function isValidSettings(data) {
+      return data.keys().hasAll(['namaSekolah', 'namaPIBG'])
+        && data.namaSekolah is string && data.namaSekolah.size() <= 200
+        && data.namaPIBG is string && data.namaPIBG.size() <= 200;
+    }
+
+    // Rules for students collection
+    match /students/{studentId} {
+      allow read: if isSignedIn();
+      allow create: if isAdmin() && isValidId(studentId) && isValidStudent(incoming());
+      allow update: if isAdmin() && isValidStudent(incoming()) && incoming().id == existing().id;
+      allow delete: if isAdmin();
+    }
+
+    // Rules for teachers collection
+    match /teachers/{teacherId} {
+      allow read: if isSignedIn();
+      allow create, update: if isAdmin() && isValidId(teacherId) && isValidTeacher(incoming());
+      allow delete: if isAdmin();
+    }
+
+    // Rules for parents collection
+    match /parents/{parentId} {
+      allow read: if isSignedIn();
+      allow create, update: if (isAdmin() || (isSignedIn() && request.auth.uid == parentId)) && isValidId(parentId) && isValidParent(incoming());
+      allow delete: if isAdmin();
+    }
+
+    // Rules for fees collection
+    match /fees/{feeId} {
+      allow read: if isSignedIn();
+      allow create: if isAdmin() && isValidId(feeId) && isValidFee(incoming());
+      allow update: if isAdmin() && isValidFee(incoming()) && incoming().id == existing().id;
+      allow delete: if isAdmin();
+    }
+
+    // Rules for payments collection
+    match /payments/{paymentId} {
+      allow read: if isSignedIn();
+      allow create: if (isAdmin() || isSignedIn()) && isValidId(paymentId) && isValidPayment(incoming());
+      allow update: if (
+        (isAdmin() || isSignedIn()) &&
+        isValidPayment(incoming()) &&
+        incoming().id == existing().id &&
+        // Protect terminal state (cannot downgrade paid to unpaid)
+        !(existing().status == 'Sudah Bayar' && incoming().status != 'Sudah Bayar')
+      );
+      allow delete: if isAdmin();
+    }
+
+    // Rules for transactions collection
+    match /transactions/{transactionId} {
+      allow read: if isSignedIn();
+      allow create: if isAdmin() && isValidId(transactionId) && isValidTransaction(incoming());
+      allow update: if isAdmin() && isValidTransaction(incoming()) && incoming().id == existing().id;
+      allow delete: if isAdmin();
+    }
+
+    // Rules for settings collection
+    match /settings/{settingId} {
+      allow read: if isSignedIn();
+      allow write: if isAdmin() && isValidId(settingId) && isValidSettings(incoming());
+    }
+  }
+}
